@@ -1,0 +1,14 @@
+{
+  "id": "304560df-358d-4c84-92e6-c3f7b7497dea",
+  "name": "Quartet 2",
+  "description": "Four LCD keys become four little characters. Turn the knob to pass a star, press a key to make its character smile, or hold two for a celebration. Click the knob to choose from 20 animated scenes and 20 games, including a maze that spans all four keys, a rhythm game and two-player tug-of-war. For one LILYGO T-Keyboard-S3-Pro with four GC9107 keys and a rotary encoder in the fifth slot. Replaces the keyboard function while running. Play works offline. EspHub manages Wi-Fi and updates.",
+  "boards": ["lilygo/t-keyboard-s3-pro"],
+  "tags": ["game", "display", "interactive"],
+  "author_id": "esphub",
+  "images": [
+    {"file": "images/cover.png", "is_cover": true},
+    {"file": "images/disco.png"},
+    {"file": "images/menu.png"},
+    {"file": "images/maze.png"}
+  ]
+}
