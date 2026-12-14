@@ -11,7 +11,6 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "nvs.h"
-#include <atomic>
 using namespace quartet;
 namespace {
 constexpr gpio_num_t dc = GPIO_NUM_39, rst = GPIO_NUM_38, bl = GPIO_NUM_1;
@@ -227,8 +226,8 @@ void paint(int i, bool boot = false) {
   repaint[panel] = false;
 }
 
-std::atomic<int> knob{0};
-static_assert(std::atomic<int>::is_always_lock_free);
+portMUX_TYPE dialLock = portMUX_INITIALIZER_UNLOCKED;
+int pendingSteps = 0;
 uint8_t prior;
 void rotate(void *) {
   static int partial = 0;
@@ -238,8 +237,11 @@ void rotate(void *) {
   else if (prior != v) {
     partial += ((prior >> 1) ^ (v & 1)) ? -1 : 1;
     if (v == 0 || v == 3) {
-      if (abs(partial) >= 2)
-        knob.fetch_add(partial > 0 ? 1 : -1, std::memory_order_relaxed);
+      if (abs(partial) >= 2) {
+        portENTER_CRITICAL_ISR(&dialLock);
+        pendingSteps += partial > 0 ? 1 : -1;
+        portEXIT_CRITICAL_ISR(&dialLock);
+      }
       partial = 0;
     }
   }
@@ -260,15 +262,17 @@ void initInputs() {
 }
 
 void frame() {
-  static int prev = 0, edges = 0, oldKnob = 0, hue = -1;
+  static int prev = 0, edges = 0, hue = -1;
   static U accepted[5] = {};
   static U press = 0, chord = 0, lastRefresh = 0;
   static bool longPress = false, flipped = false, force = false;
   static bool click = false, home = false;
   U at = millis();
-  int k = knob;
-  world.tick(at, prev & 15, edges & 15, (flip ? -1 : 1) * (k - oldKnob), click, home);
-  oldKnob = k;
+  portENTER_CRITICAL(&dialLock);
+  int steps = pendingSteps;
+  pendingSteps = 0;
+  portEXIT_CRITICAL(&dialLock);
+  world.tick(at, prev & 15, edges & 15, flip ? -steps : steps, click, home);
   edges = 0;
   click = home = false;
   static U savedAt = 0;

@@ -206,8 +206,6 @@ def build_project(
                 defaults.write("CONFIG_SPIRAM_MODE_OCT=y\n")
 
     dependencies = project_dir / "idf_component.yml"
-    if "m5_board_id" in board and not dependencies.is_file():
-        dependencies = app_project / "m5.yml"
     if dependencies.is_file():
         shutil.copy(dependencies, app_project / "main" / "idf_component.yml")
 
@@ -225,8 +223,6 @@ def build_project(
         f"-DEH_PROJECT_DIR={project_dir.resolve()}",
         f"-DEH_APP_NAME={slug}",
     ]
-    if "m5_board_id" in board:
-        options.append(f"-DEH_M5_BOARD_ID={board['m5_board_id']}")
 
     subprocess.run(
         ["idf.py", "-C", str(app_project), "-B", str(build_dir), *options, "app"],
