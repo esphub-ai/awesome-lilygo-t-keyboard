@@ -4,7 +4,7 @@
 
 **[Quartet 2](projects/quartet/)** turns the four physical display keys into a tiny arcade. Pass a star from one character to the next with the dial, find your way through a maze across all four screens, or challenge a friend to tug-of-war.
 
-[Controls and games](projects/quartet/) · [中文玩法](projects/quartet/README.zh-CN.md) · [Releases](https://github.com/esphub-ai/awesome-lilygo-t-keyboard/releases)
+[Quartet 2 on EspHub](https://esphub.ai/projects/quartet-2) · [Controls and games](projects/quartet/) · [中文玩法](projects/quartet/README.zh-CN.md) · [Releases](https://github.com/esphub-ai/awesome-lilygo-t-keyboard/releases)
 
 ## Supported Boards
 
